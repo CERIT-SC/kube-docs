@@ -45,6 +45,7 @@ service configuration.
 | Qwen3.8 27B | `qwen3.8-27b` | Chat, multimodal, tools | 256k | 32k | fp8 | [Model card](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) |
 | Mistral Medium 3.5 | `mistral-medium-3.5` | Chat, multimodal, tools | 256k | — | fp8 | [Model card](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
 | Gemma 4 | `gemma4` | Chat, multimodal, tools | 256k | 32k | bf16 | [Model card](https://huggingface.co/google/gemma-4-31B-it) |
+| Ergo | `ergo`  |   Chat, tools | 1M  | 128k  | mxfp4  | [Model card](https://huggingface.co/Amazon-FMR/Ergo)
 | Whisper Large v3 | `whisper-large-v3`  | audio, speech recognition   | 448   |    |   |   [Model card](https://huggingface.co/openai/whisper-large-v3) |
 | Canary v2 | `canary-v2`  | audio, speech recognition   | 1k   |     |   |   [Model card](https://huggingface.co/nvidia/canary-1b-v2) |
 
@@ -64,6 +65,7 @@ service configuration.
 for background information. It is not a text-chat model.
 - **Canary 1B v2**: Multitask Speech Transcription and Translation Model
 Canary-v2 is a powerful 1-billion parameter model built for high-quality speech transcription and translation across 25 European languages. It excels at both automatic speech recognition (ASR) and speech translation (AST).
+- **Ergo**: Amazon Frontier Model Research. It's an open-weights model for coding and agent work. Amazon designed it for software engineering and agentic workflows, with long-running tasks as the main target. 1.1T parameters in total, but only 55B are used for each token. It's a mixture-of-experts model with 256 routed experts (8 active per token) plus 1 shared expert. A 1M-token window (1,048,576 tokens), and up to 128K tokens of output. Reasoning is always on, at a fixed effort level.
 
 
 ### Model aliases
