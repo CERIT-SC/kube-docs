@@ -2,6 +2,7 @@
   "title": "Webové Aplikace",
   "pages": [
     "foldify",
+    "fragmea",
     "binderhub",
     "jupyterhub",
     "matrix",

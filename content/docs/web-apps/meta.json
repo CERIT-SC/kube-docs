@@ -1,6 +1,7 @@
 {
   "pages": [
     "foldify",
+    "fragmea",
     "binderhub",
     "jupyterhub",
     "matrix",
