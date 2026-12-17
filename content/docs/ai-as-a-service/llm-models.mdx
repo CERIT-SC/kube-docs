@@ -37,6 +37,7 @@ service configuration.
 | Model | API name | Capabilities | Context | Max output | Quant. | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | GPT-OSS-120B | `gpt-oss-120b` | Chat, tools | 128k | 32k | mxfp4 | [Model card](https://huggingface.co/openai/gpt-oss-120b) |
+| Inkling 2 Mini | `inkling-2-mini` | Chat, multimodal, tools | 1M | — | nvfp4/mxfp8 | [Model card](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
 | DeepSeek V4.1 Flash-1214 | `deepseek-v4.1-flash` | Chat, tools | 1M | 64k | fp8 | [Model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) |
 | GLM 5.3 | `glm-5.3` | Chat, tools | 1M | 64k | fp8 | [Model card](https://huggingface.co/zai-org/GLM-5.3) |
 | GLM 5.3 Flash | `glm-5.3-flash` | Chat, multimodal, tools | 1M | 64k | nvfp4 | [Model card](https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4) |
@@ -55,6 +56,7 @@ service configuration.
 - **GLM 5.3** — 756B-parameter language model optimized for advanced reasoning, tool use, and multi-step agentic tasks.
 - **GLM 5.3 Flash** — 320B-parameter (18B active) Mixture-of-Experts multimodal model from ZAI for reasoning, coding, and agentic tasks. The NVIDIA NVFP4 build reduces weight memory by about 3.3 times compared with BF16 and keeps benchmark accuracy close to the BF16 baseline.
 - **GPT-OSS-120B** — OpenAI's 120B-parameter open-weight language model offering strong general-purpose performance across reasoning, coding, and tool use.
+- **Inkling 2 Mini** — small, fast multimodal model from Thinking Machines Lab. It serves as a successor to GPT-OSS-120B. It has 26.4B total parameters and 5.4B effective active parameters per token. Supports text and image input, a 1M-token context window, coding, tool use, and agentic workflows.
 - **DeepSeek V4.1 Flash-1214** — efficient reasoning model with a small activated parameter count relative to leading proprietary models. Excels at mathematics, logical reasoning, and code generation.
 - **Qwen3.8 Flash Next** — 180B (MoE) multimodal model with improved coding performance. fp8 quantization, 256k context, and a maximum output of 48k tokens.
 - **Qwen3.8 27B** — 27B (dense) multimodal model with significantly improved coding performance. Supports images and videos, with configurable thinking for balancing speed and reasoning.
@@ -137,6 +139,7 @@ for your software or research workflow.
 | GLM 5.3 | 88.5 | 87.2 | 87.2 | 93.9 | **100.0** | 86.7 |
 | GLM 5.3 Flash (NVFP4) | 92.3 | **92.3** | 83.0 | 91.8 | 91.2 | 66.7 |
 | GPT-OSS-120B | 50.0 | 59.0 | 40.4 | 61.2 | 70.6 | 53.3 |
+| Inkling 2 Mini | 61.5 | 76.9 | 48.9 | 61.2 | 82.4 | 63.3 |
 | Kimi K3.1 Pro | **96.2** | 89.7 | **91.5** | **95.9** | 97.1 | **96.7** |
 | Mistral Medium 3.5 (high) | 50.0 | 59.0 | 44.7 | 57.1 | 67.6 | 46.7 |
 | Qwen 3.8 27B (xhigh) | 80.8 | 76.9 | 70.2 | 85.7 | 85.3 | 83.3 |

@@ -119,6 +119,7 @@ Názvy modelů rozlišují velká a malá písmena a mohou obsahovat příponu k
 | Model | API název | Schopnosti | Kontext | Max. výstup | Kvant. | Zdroj |
 |-------|-----------|------------|---------|-------------|--------|-------|
 | **GPT-OSS-120B** | `gpt-oss-120b` | chat, nástroje | 128k | 32k | mxfp4 | [openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) |
+| **Inkling 2 Mini** | `inkling-2-mini` | chat, multimodální, nástroje | 1M | — | nvfp4/mxfp8 | [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) |
 | **DeepSeek V4.1 Flash-1214** | `deepseek-v4.1-flash` | chat, nástroje | 1M | 64k | fp8 | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) |
 | **Ergo** | `ergo` | chat, nástroje | 1M | 128k | mxfp4 | [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) |
 | **GLM 5.3** | `glm-5.3` | chat, nástroje | 1M | 64k | fp8 | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) |
@@ -135,6 +136,7 @@ Názvy modelů rozlišují velká a malá písmena a mohou obsahovat příponu k
 - **GLM 5.3** — jazykový model s 756B parametry optimalizovaný pro pokročilé uvažování, používání nástrojů a vícekrokové agentní úlohy.
 - **GLM 5.3 Flash** — multimodální model Mixture-of-Experts od ZAI s 320B parametry (18B aktivních) pro uvažování, programování a agentní úlohy. Kvantizace NVIDIA NVFP4 snižuje paměťové nároky vah přibližně 3,3krát oproti BF16 a udržuje přesnost benchmarků blízko základní linie BF16.
 - **GPT-OSS-120B** — otevřený jazykový model OpenAI se 120B parametry nabízející silný obecný výkon v uvažování, programování a používání nástrojů.
+- **Inkling 2 Mini** — malý a rychlý multimodální model od Thinking Machines Lab. Slouží jako nástupce GPT-OSS-120B. Má celkem 26,4B parametrů a 5,4B efektivních aktivních parametrů na token. Zpracovává text i obrázky, nabízí kontextové okno 1M tokenů a hodí se pro programování, používání nástrojů a agentní workflow.
 - **DeepSeek V4.1 Flash-1214** — efektivní reasoning model s malým počtem aktivovaných parametrů ve srovnání s předními proprietárními modely. Vyniká v matematice, logickém uvažování a generování kódu.
 - **Ergo** — model s otevřenými váhami od Amazon Frontier Model Research pro programování a agentní úlohy. Amazon jej navrhl pro softwarové inženýrství a agentní workflow, hlavním cílem jsou dlouho běžící úlohy. Má celkem 1,1 bilionu parametrů, ale pro každý token používá pouze 55B. Jde o Mixture-of-Experts s 256 směrovanými experty (8 aktivních na token) a 1 sdíleným expertem. Kontextové okno má 1M tokenů (1 048 576 tokenů) a maximální výstup 128K tokenů. Uvažování je vždy zapnuté a úroveň úsilí je pevná.
 - **Qwen3.8 Flash Next** — multimodální model 180B (MoE) se zlepšeným výkonem v programování. Kvantizace fp8, kontext 256k a maximální výstup 48k tokenů.
@@ -197,6 +199,7 @@ Vyhodnotili jsme vybrané modely pomocí [Aider Polyglot Benchmark](https://aide
 |GLM 5.3                   | 88.5      | 87.2          | 87.2       | 93.9             | **100.0**    | 86.7       |
 |GLM 5.3 Flash (NVFP4)     | 92.3      | **92.3**      | 83.0       | 91.8             | 91.2         | 66.7       |
 |GPT-OSS-120B              | 50.0      | 59.0          | 40.4       | 61.2             | 70.6         | 53.3       |
+|Inkling 2 Mini            | 61.5      | 76.9          | 48.9       | 61.2             | 82.4         | 63.3       |
 |Kimi K3.1 Pro             | **96.2**  | 89.7          | **91.5**   | **95.9**         | 97.1         | **96.7**   |
 |Mistral Medium 3.5 (high) | 50.0      | 59.0          | 44.7       | 57.1             | 67.6         | 46.7       |
 |Qwen 3.8 27b (xhigh)      | 80.8      | 76.9          | 70.2       | 85.7             | 85.3         | 83.3       |
