@@ -12,7 +12,7 @@ model inventory; deployments and settings may change.
 -> [Complete list of models (API)](./ai-api#listing-available-models)
 
 <Callout type="info">
-For exact, currently served model names, query the live model list via the API (see [Creating an API Key](#creating-an-api-key)) or check the [status page](https://llm.ai.e-infra.cz/status/). When accessing externally you must use either a maintained alias or the exact model name, e.g. `qwen3.8-27b` or `deepseek-v4.1-flash`.
+For exact, currently served model names, query the live model list via the API (see [Creating an API Key](#creating-an-api-key)) or check the [status page](https://llm.ai.e-infra.cz/status/). When accessing externally you must use either a maintained alias or the exact model name, e.g. `qwen4-35b-a3b` or `deepseek-v4.1-flash`.
 
 Model names are case-sensitive and may include a quantization suffix.
 </Callout>
@@ -43,7 +43,7 @@ service configuration.
 | GLM 5.3 Flash | `glm-5.3-flash` | Chat, multimodal, tools | 1M | 64k | nvfp4 | [Model card](https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4) |
 | Kimi-k3.1-pro | `kimi-k3.1-pro` | Chat, multimodal, tools | 1M | 48k | mxfp4 | [Model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
 | Qwen3.8 Flash Next | `qwen3.8-flash-next` | Chat, multimodal, tools | 256k | 48k | fp8 | [Model card](https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8) |
-| Qwen3.8 27B | `qwen3.8-27b` | Chat, multimodal, tools | 256k | 32k | fp8 | [Model card](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) |
+| Qwen 4.0 35B | `qwen4-35b-a3b` | Chat, multimodal, tools | 1M | 128k | bf16 | [Model card](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 | Mistral Medium 3.5 | `mistral-medium-3.5` | Chat, multimodal, tools | 256k | — | fp8 | [Model card](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
 | Gemma 4 | `gemma4` | Chat, multimodal, tools | 256k | 32k | bf16 | [Model card](https://huggingface.co/google/gemma-4-31B-it) |
 | Ergo | `ergo`  |   Chat, tools | 1M  | 128k  | mxfp4  | [Model card](https://huggingface.co/Amazon-FMR/Ergo) |
@@ -59,7 +59,7 @@ service configuration.
 - **Inkling 2 Mini** — small, fast multimodal model from Thinking Machines Lab. It serves as a successor to GPT-OSS-120B. It has 26.4B total parameters and 5.4B effective active parameters per token. Supports text and image input, a 1M-token context window, coding, tool use, and agentic workflows.
 - **DeepSeek V4.1 Flash-1214** — efficient reasoning model with a small activated parameter count relative to leading proprietary models. Excels at mathematics, logical reasoning, and code generation.
 - **Qwen3.8 Flash Next** — 180B (MoE) multimodal model with improved coding performance. fp8 quantization, 256k context, and a maximum output of 48k tokens.
-- **Qwen3.8 27B** — 27B (dense) multimodal model with significantly improved coding performance. Supports images and videos, with configurable thinking for balancing speed and reasoning.
+- **Qwen 4.0 35B** — 35B-parameter multimodal mixture-of-experts model with 3B active parameters and a 1M-token context window. Supports images and video, configurable reasoning effort, coding, and agent workflows.
 - **Mistral Medium 3.5** — 128B multimodal model for text, coding, tool use, and agentic workflows.
 - **Gemma 4** — Google's 31B multimodal model; useful for OCR/vision and general-purpose tasks.
 - **Whisper Large v3** — OpenAI's 1.55B automatic speech recognition (ASR) and speech-translation model; supports 99+ languages with robust transcription even in noisy conditions. Available via API only.  See its
@@ -142,7 +142,7 @@ for your software or research workflow.
 | Inkling 2 Mini | 61.5 | 76.9 | 48.9 | 61.2 | 82.4 | 63.3 |
 | Kimi K3.1 Pro | **96.2** | 89.7 | **91.5** | **95.9** | 97.1 | **96.7** |
 | Mistral Medium 3.5 (high) | 50.0 | 59.0 | 44.7 | 57.1 | 67.6 | 46.7 |
-| Qwen 3.8 27B (xhigh) | 80.8 | 76.9 | 70.2 | 85.7 | 85.3 | 83.3 |
+| Qwen 4.0 35B | 80.8 | 69.2 | 59.6 | 67.3 | 82.4 | 63.3 |
 | Qwen 3.8 Flash Next | 76.9 | 84.6 | 78.7 | 87.8 | 91.2 | 90.0 |
 
 ### Obsolete models

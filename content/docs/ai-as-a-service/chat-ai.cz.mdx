@@ -109,7 +109,7 @@ Negarantujeme, že konkrétní model zůstane dostupný po celý semestr.
 </Callout>
 
 <Callout type="info">
-Přesné aktuálně servované názvy modelů zjistíte dotazem na živý seznam modelů přes API (viz [Vytvoření API klíče](#vytvoření-api-klíče)) nebo na [statusové stránce](https://llm.ai.e-infra.cz/status/). Při externím přístupu musíte použít buď udržovaný alias, nebo přesný název modelu, např. `qwen3.8-27b` nebo `deepseek-v4.1-flash`.
+Přesné aktuálně servované názvy modelů zjistíte dotazem na živý seznam modelů přes API (viz [Vytvoření API klíče](#vytvoření-api-klíče)) nebo na [statusové stránce](https://llm.ai.e-infra.cz/status/). Při externím přístupu musíte použít buď udržovaný alias, nebo přesný název modelu, např. `qwen4-35b-a3b` nebo `deepseek-v4.1-flash`.
 
 Názvy modelů rozlišují velká a malá písmena a mohou obsahovat příponu kvantizace.
 </Callout>
@@ -126,7 +126,7 @@ Názvy modelů rozlišují velká a malá písmena a mohou obsahovat příponu k
 | **GLM 5.3 Flash** | `glm-5.3-flash` | chat, multimodální, nástroje | 1M | — | nvfp4 | [nvidia/GLM-5.3-Flash-NVFP4](https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4) |
 | **Kimi K3** | `kimi-k3` | chat, multimodální, nástroje | 1M | 48k | mxfp4 | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3) |
 | **Qwen3.8 Flash Next** | `qwen3.8-flash-next` | chat, multimodální, nástroje | 256k | 48k | fp8 | [Qwen/Qwen3.8-Flash-Next-FP8](https://huggingface.co/Qwen/Qwen3.8-Flash-Next-FP8) |
-| **Qwen3.8 27B** | `qwen3.8-27b` | chat, multimodální, nástroje | 256k | 32k | fp8 | [Qwen/Qwen3.8-27B-FP8](https://huggingface.co/Qwen/Qwen3.8-27B-FP8) |
+| **Qwen 4.0 35B** | `qwen4-35b-a3b` | chat, multimodální, nástroje | 1M | 128k | bf16 | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
 | **Mistral Medium 3.5** | `mistral-medium-3.5` | chat, multimodální, nástroje | 256k | — | fp8 | [mistralai/Mistral-Medium-3.5-128B](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
 | **Gemma 4** | `gemma4` | chat, multimodální, nástroje | 256k | 32k | bf16 | [google/gemma-4-31B-it](https://huggingface.co/google/gemma-4-31B-it) |
 | **Whisper Large v3** (pouze API) | `whisper-large-v3` | audio, rozpoznávání řeči | 448 | — | FP16 | [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3) |
@@ -140,7 +140,7 @@ Názvy modelů rozlišují velká a malá písmena a mohou obsahovat příponu k
 - **DeepSeek V4.1 Flash-1214** — efektivní reasoning model s malým počtem aktivovaných parametrů ve srovnání s předními proprietárními modely. Vyniká v matematice, logickém uvažování a generování kódu.
 - **Ergo** — model s otevřenými váhami od Amazon Frontier Model Research pro programování a agentní úlohy. Amazon jej navrhl pro softwarové inženýrství a agentní workflow, hlavním cílem jsou dlouho běžící úlohy. Má celkem 1,1 bilionu parametrů, ale pro každý token používá pouze 55B. Jde o Mixture-of-Experts s 256 směrovanými experty (8 aktivních na token) a 1 sdíleným expertem. Kontextové okno má 1M tokenů (1 048 576 tokenů) a maximální výstup 128K tokenů. Uvažování je vždy zapnuté a úroveň úsilí je pevná.
 - **Qwen3.8 Flash Next** — multimodální model 180B (MoE) se zlepšeným výkonem v programování. Kvantizace fp8, kontext 256k a maximální výstup 48k tokenů.
-- **Qwen3.8 27B** — multimodální model 27B (dense) s výrazně vylepšeným výkonem v programování.
+- **Qwen 4.0 35B** — multimodální model Mixture-of-Experts s 35B parametry, z nichž jsou 3B aktivní, a kontextovým oknem 1M tokenů. Podporuje obrázky a video, nastavitelnou úroveň uvažování, programování a agentní workflow.
 - **Mistral Medium 3.5** — multimodální model 128B pro text, programování, používání nástrojů a agentní workflow.
 - **Gemma 4** — multimodální model Google s 31B parametry; vhodný pro OCR/vision a obecné úlohy.
 - **Whisper Large v3** — model automatického rozpoznávání řeči (ASR) a překladu řeči od OpenAI s 1,55B parametry; podporuje více než 99 jazyků s robustním přepisem i v hlučných podmínkách. Dostupný pouze přes API.
@@ -202,7 +202,7 @@ Vyhodnotili jsme vybrané modely pomocí [Aider Polyglot Benchmark](https://aide
 |Inkling 2 Mini            | 61.5      | 76.9          | 48.9       | 61.2             | 82.4         | 63.3       |
 |Kimi K3.1 Pro             | **96.2**  | 89.7          | **91.5**   | **95.9**         | 97.1         | **96.7**   |
 |Mistral Medium 3.5 (high) | 50.0      | 59.0          | 44.7       | 57.1             | 67.6         | 46.7       |
-|Qwen 3.8 27b (xhigh)      | 80.8      | 76.9          | 70.2       | 85.7             | 85.3         | 83.3       |
+|Qwen 4.0 35B              | 80.8      | 69.2          | 59.6       | 67.3             | 82.4         | 63.3       |
 |Qwen 3.8 Flash Next       | 76.9      | 84.6          | 78.7       | 87.8             | 91.2         | 90.0       |
 
 ## Jak jsou modely přidávány, aktualizovány a vyřazovány
