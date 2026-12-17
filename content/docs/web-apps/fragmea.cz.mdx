@@ -1,0 +1,133 @@
+---
+title: Fragmea (rešerše judikatury)
+---
+
+**Fragmea** je asistent pro právní rešerši nad českou judikaturou a předpisy. Na otázku položenou běžnou řečí odpoví s odkazy na konkrétní rozhodnutí a paragrafy, které si můžete hned otevřít a ověřit. Fragmeu používáte buď ve webové aplikaci, nebo ji připojíte k AI asistentovi, který s ní pak sám pracuje nad vašimi právními dokumenty. Akademická instance běží na [https://fragmea.ai.e-infra.cz](https://fragmea.ai.e-infra.cz). Přihlašujete se přes e-INFRA CZ a potřebujete platný **účet v MetaCentru**, viz [Přístup a přihlášení](#access).
+
+## Co Fragmea umí
+
+- **Agentní práce s právními dokumenty:** Fragmeu připojíte přes MCP k AI asistentovi (Chat AI na e-INFRA CZ, Claude, ChatGPT a další). Asistent pak při revizi smlouvy, podání nebo kapitoly práce sám dohledává judikaturu a předpisy, ověřuje citace a připravuje texty s odkazy na konkrétní rozhodnutí. Návod je v části [Fragmea v AI asistentech (MCP)](#mcp).
+- **Judikatura:** přes 440 000 rozhodnutí Nejvyššího soudu, Ústavního soudu, Nejvyššího správního soudu a krajských soudů ve správním soudnictví, k tomu vybraná rozhodnutí Soudního dvora EU a Tribunálu. Ke každému rozhodnutí je strukturovaný rozbor: předmět sporu, posouzené právní otázky, argumenty stran, výklad předpisů a výrok.
+- **Předpisy:** znění zákonů ze Sbírky zákonů (e-Sbírka) včetně historie znění jednotlivých paragrafů. U paragrafu vidíte, jak ho soudy vykládají.
+- **Vazby mezi rozhodnutími:** Fragmea pozná, když rozhodnutí zrušil vyšší soud nebo když se od citovaného závěru judikatura odklonila, a upozorní na to.
+- **Citace ze zdroje:** doslovné citace v odpovědi pocházejí z textu rozhodnutí, ne z paměti modelu.
+
+Typické použití:
+
+- revize právního dokumentu nebo příprava textu (memo, pasáž do podání) s AI asistentem, který si judikaturu dohledává ve Fragmee sám, viz [návod](#mcp),
+- rychlá rešerše k právní otázce, například pro seminární nebo diplomovou práci,
+- dohledání, jak soudy vykládají konkrétní ustanovení,
+- ověření, že citované rozhodnutí platí a nebylo zrušeno,
+- příprava výuky: přehled judikatury k tématu, srovnání rozhodnutí.
+
+![Odpověď v chatu Fragmey s odkazy na rozhodnutí](/img/ceritsc/apps/fragmea/chat.png)
+
+Odkaz na rozhodnutí nebo paragraf v odpovědi otevře jeho detail vedle chatu:
+
+![Detail rozhodnutí s rozborem](/img/ceritsc/apps/fragmea/decision.png)
+
+![Detail paragrafu s výklady soudů](/img/ceritsc/apps/fragmea/paragraph.png)
+
+<Callout type="info">
+Akademická instance je pro uživatele MetaCentra zdarma a bez limitů. Otázky zpracovávají jazykové modely provozované na infrastruktuře e-INFRA CZ (viz [Chat AI](../ai-as-a-service/chat-ai)). Vaše dotazy tedy neodcházejí k žádnému komerčnímu poskytovateli AI.
+</Callout>
+
+<Callout type="warn">
+Fragmea je nástroj pro rešerši, ne právní poradenství. Odpověď vždy ověřte v otevřeném rozhodnutí nebo předpisu, než ji použijete.
+</Callout>
+
+<span id="access" />
+
+## Přístup a přihlášení
+
+Fragmeu může používat každý, kdo má **platný účet v MetaCentru**. Samotné přihlášení přes vaši univerzitu nebo instituci nestačí: e-INFRA CZ vás pustí dál, jen pokud k vaší identitě existuje účet v MetaCentru.
+
+### Máte účet v MetaCentru
+
+1. Otevřete [https://fragmea.ai.e-infra.cz](https://fragmea.ai.e-infra.cz).
+2. Budete přesměrováni na přihlášení e-INFRA CZ. Vyberte instituci, přes kterou máte účet v MetaCentru, nebo zvolte `e-INFRA CZ password` a zadejte přihlašovací údaje do MetaCentra.
+3. Při prvním přihlášení potvrďte podmínky užívání Fragmey. Potom se otevře aplikace.
+
+### Přihlášení se nepovedlo (nemáte přístup)
+
+Pokud vás přihlášení vrátilo sem nebo vidíte hlášku, že nemáte přístup, **nejspíš nemáte účet v MetaCentru**. Založení je zdarma pro studenty a zaměstnance českých univerzit, Akademie věd a dalších akademických a výzkumných institucí.
+
+1. **Podejte přihlášku do MetaCentra:** [registrační formulář](https://metavo.metacentrum.cz/cs/application/prihlaska). Přihlásíte se v něm přes svou instituci, doplníte údaje a potvrdíte podmínky užívání.
+2. **Počkejte na schválení.** O schválení vám přijde e-mail. Stav přihlášky můžete [zkontrolovat zde](https://metavo.metacentrum.cz/cs/application/seznam).
+3. **Přihlaste se znovu** na [https://fragmea.ai.e-infra.cz](https://fragmea.ai.e-infra.cz). Vyberte stejnou instituci, přes kterou jste přihlášku podali.
+
+Pokud účet v MetaCentru máte a přihlášení přesto nejde:
+
+- **Přihlašujete se jinou identitou.** Vyberte stejnou instituci (nebo `e-INFRA CZ password`), jakou používáte pro MetaCentrum. Jiná instituce nebo jiný účet se k vašemu účtu v MetaCentru nemusí vázat.
+- **Účet vypršel.** Účty v MetaCentru se obnovují jednou ročně (vyprší 2. února). Obnovíte ho [tímto formulářem](https://metavo.metacentrum.cz/cs/myaccount/prodlouzeni).
+- Jinak napište na [k8s@ics.muni.cz](mailto:k8s@ics.muni.cz).
+
+Obecné informace o účtu najdete na stránce [Jak získat přístup](../platform/access).
+
+<span id="mcp" />
+
+## Fragmea v AI asistentech (MCP)
+
+Fragmeu můžete připojit k AI asistentovi, který umí **MCP** (Model Context Protocol, viz [MCP servery](../ai-as-a-service/mcp)). Asistent pak při práci sám hledá v judikatuře a předpisech Fragmey a odkazuje na konkrétní rozhodnutí. Hodí se to tam, kde pracujete s vlastním dokumentem:
+
+- **revize dokumentu:** nahrajte smlouvu, podání nebo kapitolu práce a nechte asistenta u každého tvrzení dohledat judikaturu, která ho podporuje nebo mu odporuje,
+- **kontrola citací:** asistent ověří, že citovaná rozhodnutí existují, mají správnou spisovou značku a nebyla zrušena,
+- **příprava textu:** rešeršní memo, pasáž do podání nebo přehled judikatury k tématu s citacemi, které si ověříte proklikem.
+
+Příklad zadání:
+
+```text
+Projdi přiloženou nájemní smlouvu. U ujednání o smluvní pokutě a o skončení nájmu
+dohledej ve Fragmee judikaturu Nejvyššího soudu, která se k podobným ujednáním vyjadřuje,
+a napiš, kde hrozí, že by soud ujednání považoval za neplatné. Ke každému závěru uveď
+spisovou značku a krátkou citaci z rozhodnutí.
+```
+
+Adresa MCP serveru:
+
+```text
+https://fragmea.ai.e-infra.cz/mcp
+```
+
+Při připojení vás asistent pošle na přihlášení e-INFRA CZ, stejně jako do aplikace. Žádný klíč ani heslo do asistenta nezadáváte. Přístup má jen ten, kdo může do Fragmey (viz [Přístup a přihlášení](#access)).
+
+<Callout type="warn">
+Asistent od komerčního poskytovatele (Claude, ChatGPT) zpracovává vaše dotazy a nahrané dokumenty na serverech tohoto poskytovatele. Fragmea mu posílá jen veřejně dostupnou judikaturu a předpisy. Citlivé dokumenty zpracovávejte v [Chat AI](../ai-as-a-service/chat-ai) na e-INFRA CZ.
+</Callout>
+
+### Chat AI (chat.ai.e-infra.cz)
+
+1. Otevřete [https://chat.ai.e-infra.cz](https://chat.ai.e-infra.cz) a vyberte model, který podporuje nástroje.
+2. V okně chatu otevřete **Integration → Tools** a zapněte **Fragmea**.
+3. Při prvním použití se přihlaste přes e-INFRA CZ a potvrďte udělení přístupu.
+
+### Claude (web a aplikace)
+
+1. Otevřete **Nastavení → Konektory → Přidat vlastní konektor**.
+2. Název: `Fragmea`, adresa: `https://fragmea.ai.e-infra.cz/mcp`. Pole pro OAuth Client ID a Secret nechte prázdná.
+3. Klikněte na **Připojit** a přihlaste se přes e-INFRA CZ.
+4. V konverzaci zapněte konektor Fragmea v nabídce nástrojů.
+
+### ChatGPT
+
+1. Otevřete **Nastavení → Aplikace a konektory → Pokročilá nastavení** a zapněte **režim vývojáře**.
+2. Vytvořte konektor: název `Fragmea`, adresa `https://fragmea.ai.e-infra.cz/mcp`, ověření **OAuth**.
+3. Potvrďte a přihlaste se přes e-INFRA CZ.
+
+### Claude Code a další klienti
+
+V Claude Code přidáte Fragmeu příkazem:
+
+```bash
+claude mcp add --transport http fragmea --scope user https://fragmea.ai.e-infra.cz/mcp
+```
+
+Pak v Claude Code zadejte `/mcp`, vyberte `fragmea` a přihlaste se v prohlížeči. Stejnou adresu použijete v každém klientovi, který umí vzdálený MCP server přes HTTP s přihlášením OAuth (VS Code, Cursor a další).
+
+<Callout type="info">
+Návod s tlačítkem pro zkopírování adresy najdete i přímo ve Fragmee v profilu, v části **Připojení k AI asistentům (MCP)**.
+</Callout>
+
+## Kontakt
+
+Otázky k přístupu a účtu v MetaCentru: [k8s@ics.muni.cz](mailto:k8s@ics.muni.cz). Otázky k obsahu a funkcím Fragmey: [info@fragmea.com](mailto:info@fragmea.com).

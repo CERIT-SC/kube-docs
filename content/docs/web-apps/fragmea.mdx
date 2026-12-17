@@ -1,0 +1,133 @@
+---
+title: Fragmea (Czech case law research)
+---
+
+**Fragmea** is a legal research assistant for Czech case law and legislation. Ask a question in plain language and it answers with references to specific court decisions and statutory provisions, which you can open and check right away. You can use Fragmea in its web application, or connect it to an AI assistant that then works with it on your own legal documents. The application is in Czech. The academic instance runs at [https://fragmea.ai.e-infra.cz](https://fragmea.ai.e-infra.cz). You sign in through e-INFRA CZ and need a valid **MetaCentrum account**, see [Access and sign-in](#access).
+
+## What Fragmea offers
+
+- **Agentic work with legal documents:** connect Fragmea over MCP to an AI assistant (Chat AI on e-INFRA CZ, Claude, ChatGPT and others). While reviewing a contract, a court submission or a thesis chapter, the assistant then looks up case law and legislation on its own, checks citations and drafts texts with references to specific decisions. See [Fragmea in AI assistants (MCP)](#mcp) for setup.
+- **Case law:** more than 440,000 decisions of the Supreme Court, the Constitutional Court, the Supreme Administrative Court and the regional courts in administrative justice, plus selected decisions of the Court of Justice of the EU and the General Court. Every decision comes with a structured analysis: subject of the dispute, legal questions, arguments of the parties, interpretation of provisions and the ruling.
+- **Legislation:** texts of Czech acts from the Collection of Laws (e-Sbírka), including the history of each section's wording. For each section you see how the courts interpret it.
+- **Links between decisions:** Fragmea flags decisions that a higher court has quashed and conclusions that later case law departed from.
+- **Quotes from the source:** verbatim quotes in an answer come from the text of the decision, not from the model's memory.
+
+Typical uses:
+
+- reviewing a legal document or drafting a text (a memo, a passage of a submission) with an AI assistant that looks up case law in Fragmea on its own, see [setup](#mcp),
+- quick research on a legal question, for example for a seminar paper or a thesis,
+- finding how the courts interpret a specific provision,
+- checking that a cited decision still stands and was not quashed,
+- preparing teaching materials: an overview of case law on a topic, comparison of decisions.
+
+![Fragmea chat answer with references to decisions](/img/ceritsc/apps/fragmea/chat.png)
+
+A reference to a decision or a section in the answer opens its detail next to the chat:
+
+![Decision detail with its analysis](/img/ceritsc/apps/fragmea/decision.png)
+
+![Section detail with the courts' interpretations](/img/ceritsc/apps/fragmea/paragraph.png)
+
+<Callout type="info">
+The academic instance is free of charge and without usage limits for MetaCentrum users. Questions are processed by language models running on the e-INFRA CZ infrastructure (see [Chat AI](../ai-as-a-service/chat-ai)), so your questions are not sent to any commercial AI provider.
+</Callout>
+
+<Callout type="warn">
+Fragmea is a research tool, not legal advice. Always check an answer in the opened decision or provision before you rely on it.
+</Callout>
+
+<span id="access" />
+
+## Access and sign-in
+
+Fragmea is available to everyone with a **valid MetaCentrum account**. Signing in through your university or institution alone is not enough: e-INFRA CZ lets you in only if a MetaCentrum account exists for your identity.
+
+### You have a MetaCentrum account
+
+1. Open [https://fragmea.ai.e-infra.cz](https://fragmea.ai.e-infra.cz).
+2. You are redirected to the e-INFRA CZ sign-in. Choose the institution you use for your MetaCentrum account, or select `e-INFRA CZ password` and enter your MetaCentrum credentials.
+3. On your first sign-in, accept Fragmea's terms of use. The application then opens.
+
+### Sign-in failed (you do not have access)
+
+If the sign-in sent you here, or you see a message that you do not have access, **you most likely do not have a MetaCentrum account**. It is free for students and staff of Czech universities, the Czech Academy of Sciences and other academic and research institutions.
+
+1. **Apply for a MetaCentrum account:** [registration form](https://metavo.metacentrum.cz/en/application/form). Sign in with your institution, fill in your details and accept the terms of use.
+2. **Wait for approval.** You will receive an e-mail when your account is approved. You can [check the state of your application here](https://metavo.metacentrum.cz/en/application/statecheck).
+3. **Sign in again** at [https://fragmea.ai.e-infra.cz](https://fragmea.ai.e-infra.cz). Choose the same institution you applied with.
+
+If you have a MetaCentrum account and the sign-in still fails:
+
+- **You are signing in with a different identity.** Choose the same institution (or `e-INFRA CZ password`) that you use for MetaCentrum. Another institution or account may not be linked to your MetaCentrum account.
+- **Your account has expired.** MetaCentrum accounts are renewed once a year (they expire on February 2). Renew yours with [this form](https://metavo.metacentrum.cz/en/myaccount/prodlouzeni).
+- Otherwise, write to [k8s@ics.muni.cz](mailto:k8s@ics.muni.cz).
+
+General information about accounts is on the [How to get Access](../platform/access) page.
+
+<span id="mcp" />
+
+## Fragmea in AI assistants (MCP)
+
+You can connect Fragmea to an AI assistant that supports **MCP** (Model Context Protocol, see [MCP Servers](../ai-as-a-service/mcp)). The assistant then searches Fragmea's case law and legislation on its own while it works and refers to specific decisions. This helps when you work with your own document:
+
+- **document review:** upload a contract, a court submission or a thesis chapter and let the assistant find case law that supports or contradicts each claim,
+- **citation check:** the assistant verifies that cited decisions exist, have the correct case number and were not quashed,
+- **drafting:** a research memo, a passage of a submission or an overview of case law on a topic, with citations you can check with one click.
+
+Example prompt (Fragmea's content is in Czech, so the assistant works best when you write in Czech, but other languages work too):
+
+```text
+Review the attached lease agreement. For the contractual penalty and the termination
+clauses, find Supreme Court case law in Fragmea on similar clauses and point out where
+a court might find a clause invalid. Give the case number and a short quote from the
+decision for every conclusion.
+```
+
+MCP server address:
+
+```text
+https://fragmea.ai.e-infra.cz/mcp
+```
+
+When you connect, the assistant sends you to the e-INFRA CZ sign-in, the same as the application. You do not enter any key or password into the assistant. Only people who can use Fragmea get access (see [Access and sign-in](#access)).
+
+<Callout type="warn">
+An assistant from a commercial provider (Claude, ChatGPT) processes your prompts and uploaded documents on that provider's servers. Fragmea sends it only publicly available case law and legislation. Process sensitive documents in [Chat AI](../ai-as-a-service/chat-ai) on e-INFRA CZ.
+</Callout>
+
+### Chat AI (chat.ai.e-infra.cz)
+
+1. Open [https://chat.ai.e-infra.cz](https://chat.ai.e-infra.cz) and select a model that supports tools.
+2. In the chat window, open **Integration → Tools** and enable **Fragmea**.
+3. On first use, sign in through e-INFRA CZ and confirm access.
+
+### Claude (web and apps)
+
+1. Open **Settings → Connectors → Add custom connector**.
+2. Name: `Fragmea`, URL: `https://fragmea.ai.e-infra.cz/mcp`. Leave the OAuth Client ID and Secret fields empty.
+3. Click **Connect** and sign in through e-INFRA CZ.
+4. In a conversation, enable the Fragmea connector in the tools menu.
+
+### ChatGPT
+
+1. Open **Settings → Apps & Connectors → Advanced settings** and turn on **Developer mode**.
+2. Create a connector: name `Fragmea`, URL `https://fragmea.ai.e-infra.cz/mcp`, authentication **OAuth**.
+3. Confirm and sign in through e-INFRA CZ.
+
+### Claude Code and other clients
+
+Add Fragmea to Claude Code with:
+
+```bash
+claude mcp add --transport http fragmea --scope user https://fragmea.ai.e-infra.cz/mcp
+```
+
+Then type `/mcp` in Claude Code, select `fragmea` and sign in in your browser. Use the same address in any client that supports a remote MCP server over HTTP with OAuth sign-in (VS Code, Cursor and others).
+
+<Callout type="info">
+Fragmea also shows these instructions, with a button to copy the address, in your profile under **Připojení k AI asistentům (MCP)**.
+</Callout>
+
+## Contact
+
+Questions about access and your MetaCentrum account: [k8s@ics.muni.cz](mailto:k8s@ics.muni.cz). Questions about Fragmea's content and features: [info@fragmea.com](mailto:info@fragmea.com).
