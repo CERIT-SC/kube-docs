@@ -120,6 +120,7 @@ Názvy modelů rozlišují velká a malá písmena a mohou obsahovat příponu k
 |-------|-----------|------------|---------|-------------|--------|-------|
 | **GPT-OSS-120B** | `gpt-oss-120b` | chat, nástroje | 128k | 32k | mxfp4 | [openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) |
 | **DeepSeek V4.1 Flash-1214** | `deepseek-v4.1-flash` | chat, nástroje | 1M | 64k | fp8 | [deepseek-ai/DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) |
+| **Ergo** | `ergo` | chat, nástroje | 1M | 128k | mxfp4 | [Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo) |
 | **GLM 5.3** | `glm-5.3` | chat, nástroje | 1M | 64k | fp8 | [zai-org/GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) |
 | **GLM 5.3 Flash** | `glm-5.3-flash` | chat, multimodální, nástroje | 1M | — | nvfp4 | [nvidia/GLM-5.3-Flash-NVFP4](https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4) |
 | **Kimi K3** | `kimi-k3` | chat, multimodální, nástroje | 1M | 48k | mxfp4 | [moonshotai/Kimi-K3](https://huggingface.co/moonshotai/Kimi-K3) |
@@ -135,6 +136,7 @@ Názvy modelů rozlišují velká a malá písmena a mohou obsahovat příponu k
 - **GLM 5.3 Flash** — multimodální model Mixture-of-Experts od ZAI s 320B parametry (18B aktivních) pro uvažování, programování a agentní úlohy. Kvantizace NVIDIA NVFP4 snižuje paměťové nároky vah přibližně 3,3krát oproti BF16 a udržuje přesnost benchmarků blízko základní linie BF16.
 - **GPT-OSS-120B** — otevřený jazykový model OpenAI se 120B parametry nabízející silný obecný výkon v uvažování, programování a používání nástrojů.
 - **DeepSeek V4.1 Flash-1214** — efektivní reasoning model s malým počtem aktivovaných parametrů ve srovnání s předními proprietárními modely. Vyniká v matematice, logickém uvažování a generování kódu.
+- **Ergo** — model s otevřenými váhami od Amazon Frontier Model Research pro programování a agentní úlohy. Amazon jej navrhl pro softwarové inženýrství a agentní workflow, hlavním cílem jsou dlouho běžící úlohy. Má celkem 1,1 bilionu parametrů, ale pro každý token používá pouze 55B. Jde o Mixture-of-Experts s 256 směrovanými experty (8 aktivních na token) a 1 sdíleným expertem. Kontextové okno má 1M tokenů (1 048 576 tokenů) a maximální výstup 128K tokenů. Uvažování je vždy zapnuté a úroveň úsilí je pevná.
 - **Qwen3.8 Flash Next** — multimodální model 180B (MoE) se zlepšeným výkonem v programování. Kvantizace fp8, kontext 256k a maximální výstup 48k tokenů.
 - **Qwen3.8 27B** — multimodální model 27B (dense) s výrazně vylepšeným výkonem v programování.
 - **Mistral Medium 3.5** — multimodální model 128B pro text, programování, používání nástrojů a agentní workflow.
@@ -189,7 +191,8 @@ Vyhodnotili jsme vybrané modely pomocí [Aider Polyglot Benchmark](https://aide
 
 | Model                    | C++ Score | Go Lang Score | Java Score | Javascript Score | Python Score | Rust Score |
 |--------------------------|-----------|---------------|------------|------------------|--------------|------------|
-|DeepSeek V4.1 Flash-1214  | **92.3**  | 82.1          | 80.9       | **95.9**         | 85.3         | 90.0       |
+|DeepSeek V4.1 Flash-1214  | 92.3      | 82.1          | 80.9       | **95.9**         | 85.3         | 90.0       |
+|Ergo                      | 92.3      | 89.7          | 78.7       | **95.9**         | 97.1         | **96.7**   |
 |Gemma 4 (instant)         | 53.8      | 51.3          | 34.0       | 44.9             | 44.1         | 46.7       |
 |GLM 5.3                   | 88.5      | 87.2          | 87.2       | 93.9             | **100.0**    | 86.7       |
 |GLM 5.3 Flash (NVFP4)     | 92.3      | **92.3**      | 83.0       | 91.8             | 91.2         | 66.7       |
